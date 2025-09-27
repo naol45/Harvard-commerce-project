@@ -1,0 +1,36 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Watchlist</h2>
+    {% if message %}
+        <h1>{{message}}</h1>
+        <h3>{{ message2 }}</h3>
+    {% else %}
+        <table>
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Image</th>
+                <th>Description</th>
+                <th>Curent Price</th>
+            </tr><br>
+            </thead>
+        <tbody> 
+            {% for item in all_watchlist %}
+            <tr>
+                <td><a href="{% url 'listing' pk=item.listing.pk  %}">{{ item.listing.title }}</a></td>
+                <td><a href="{% url 'listing' pk=item.listing.pk  %}"><img src="{{ item.listing.image_url }}" alt="Image not Available" style="width: 100%; height: auto; max-width: 600px;"></a></td>
+                <td><a href="{% url 'listing' pk=item.listing.pk  %}">{{ item.listing.description }}</a></td>
+                <td><a href="{% url 'listing' pk=item.listing.pk  %}">${{ item.listing.starting_bid }}</a></td>
+                <td><form action="{% url 'watchlist' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="watchlist_pk" value="{{ item.pk }}">
+                        <input type="submit" value="Remove" class="btn btn-primary" name="Remove">
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

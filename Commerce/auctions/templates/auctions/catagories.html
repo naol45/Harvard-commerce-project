@@ -1,0 +1,10 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Catagories</h2><br>
+    <ul>
+        {% for catagory in catagories %}
+            <li><h4><a href="{% url 'catagory' catagory_name=catagory.0 %}">{{ catagory.1 }}</a></h4></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

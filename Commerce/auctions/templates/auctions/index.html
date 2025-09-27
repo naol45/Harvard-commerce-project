@@ -1,0 +1,29 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    {% if message %}
+        <div>{{ message }}</div>
+    {% endif %}
+    <h2>Active Listings</h2>
+
+<table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Image</th>
+        <th>Description</th>
+        <th>Curent Price</th>
+      </tr><br>
+    </thead>
+  <tbody> 
+    {% for listing in all_listings %}
+    <tr>
+      <td><a href="{% url 'listing' pk=listing.pk  %}">{{ listing.title }}</a></td>
+      <td><a href="{% url 'listing' pk=listing.pk  %}"><img src="{{ listing.image_url }}" alt="Image not Available" style="width: 100%; height: auto; max-width: 600px;"></a></td>
+      <td><a href="{% url 'listing' pk=listing.pk  %}">{{ listing.description }}</a></td>
+      <td><a href="{% url 'listing' pk=listing.pk  %}">${{ listing.starting_bid }}</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
